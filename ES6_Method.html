@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin-top: 10%;
+            background-color: lightcyan;
+            text-align: center;
+        }
+
+        h1{
+            color: lightseagreen;
+            font-family: Arial, Helvetica, sans-serif;
+            font-style: italic;
+        }
+
+        button{
+            width: 200px;
+            background-color: blanchedalmond;
+            height: 50px;
+            border-radius: 20px ;
+            font-size: 15px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        p{
+            border: 2px;
+            padding: 10px;
+            align-content: center;
+            background-color: rgb(228, 219, 221);
+            border-radius: 10px;
+            width: 300px;
+            height: 60px;
+            margin-left: 39%;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>ES6 method using let,const....</h1>
+    <h1>Using array & Object , Using spread snd rest operator...</h1>
+    <h1>Arrow Function</h1>
+
+        <button type="button" onclick="show()">button</button>
+        <button type="button" onclick="S()">A2</button>
+        <p id="result">Result</p>
+
+
+
+    <script>
+
+
+        //ES6 model const let model 
+
+        const name = "Guru";
+        let age = 21;
+
+        function greet(person = "Kaali", greeting = "Hello") {
+        console.log(`${greeting}, ${person}! You are ${age} years old.`);
+    }
+
+       greet(name);
+       greet();
+
+
+
+
+
+       // 1️⃣ Extract values from an array using destructuring
+       const car = ["Audi", "Ferrari", "RR"];
+       const [first, second, third] = car;
+
+       console.log(`First: ${first}, Second: ${second}, Third: ${third}`);
+
+    // 2️⃣ Extract values from an object using destructuring
+       const person = {
+       p_name: "Malathi",
+       p_age: 23,
+       country: "India"
+       };
+
+       const { p_name, p_age, country } = person;
+       console.log(`person: ${name}, Age: ${age}, Country: ${country}`);
+
+    // 3️⃣ Copy an array using spread operator
+       const originalNumbers = [1, 2, 3];
+       const copiedNumbers = [...originalNumbers, 4, 5];
+ 
+       console.log("Copied Array:", copiedNumbers);
+ 
+     // 4️⃣ Function using rest operator
+        function sumNumbers(...numbers) {
+        const total = numbers.reduce((sum, num) => sum + num, 0);
+        return total;
+      }
+
+       console.log(`Sum: ${sumNumbers(5, 10, 15, 20)}`);
+
+        //Using the arrow function
+
+        const add = (a,b) => a + b ;
+
+        function show(){ 
+        const result = add(10,15);    
+        document.getElementById("result").innerText = "Add the value is:" +result;
+        console.log(result);
+        
+        }
+
+        const squ = x => x * x;
+
+        function S(){
+        const out = squ(9);
+        document.getElementById("result").innerText = "The Square value is :" +out;
+        console.log(out)
+
+        }
+        
+
+    </script>
+</body>
+</html>
